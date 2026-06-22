@@ -1,0 +1,16 @@
+<!--myDatatable.html-->
+<template>
+  <c-my-custom-type-datatable
+    key-field="Id"
+    data={paginatedData}
+    columns={columns}
+    onsave ={handleSave}
+    draft-values ={draftValues}
+    show-row-number-column
+  >
+  </c-my-custom-type-datatable>
+
+  <lightning-button variant="brand" label="Previous" title="Previous" onclick={handlePrevious} ></lightning-button> 
+  <lightning-button variant="brand" label="Next" title="Next" onclick={handle} ></lightning-button> 
+
+</template>

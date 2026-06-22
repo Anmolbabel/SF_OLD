@@ -1,0 +1,42 @@
+<template>
+    <div class="slds-box bodyColor">
+        <template for:each={stdRecords.data} for:item="item">
+            <p key ={item}>{item.Name}</p>
+        </template>
+        <div class="slds-grid  slds-wrap">
+
+            <div class="slds-col  slds-size_6-of-12">
+                <lightning-input type="text" data-id = "firstName" label="Enter First Name"></lightning-input>
+            </div>
+            <div class="slds-col  slds-size_6-of-12">
+                <lightning-input type="text" class ="lastName" label="Enter Last Name"></lightning-input> 
+            </div>
+            
+            <div class="slds-col  slds-size_12-of-12 slds-align_absolute-center">
+                <lightning-button variant="brand" label="Save" title="Save" onclick={handle} ></lightning-button> 
+            </div>
+            <div class="slds-col slds-size_5-of-12">
+                <p style="color : aqua; font-size:x-large;">{a}</p> 
+            </div>
+            
+            
+            <!--div class="slds-col slds-size_10-of-12" >
+                <lightning-input type="text" class = "firstName" label="Enter First Name"></lightning-input>
+                <lightning-input type="text" class ="lastName" label="Enter Last Name"></lightning-input> 
+                <lightning-button variant="brand" label="Save" title="Save" onclick={handle} ></lightning-button> 
+            </div>
+            <div class="slds-col slds-p-vertical_x-large slds-size_5-of-12">
+                <lightning-input type="text" class ="lastName" label="Enter Last Name"></lightning-input> 
+                <lightning-input type="text" class ="lastName" label="Enter Last Name"></lightning-input> 
+            </div-->
+            
+        </div>
+
+
+    </div>
+    <!--template if:true={flag}>
+            <c-second-component recieve-data="Yooo"></c-second-component>
+        </template-->
+        <!--lightning-input type="text" class = "firstName2" label="Enter First Name"></lightning-input-->
+    The Record id is : {recordId}
+</template>

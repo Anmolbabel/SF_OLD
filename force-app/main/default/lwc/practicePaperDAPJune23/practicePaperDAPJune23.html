@@ -1,0 +1,21 @@
+<template>
+    <div class = "slds-grid slds-grid_align-end">
+        <lightning-button  variant="brand" label={numberOfProducts} title="Save" icon-name="utility:cart" onclick={handleClick} ></lightning-button>
+    </div>
+    <div class=" slds-grid slds-wrap">
+        <template for:each ={data} for:item="item">
+            <div key ={item} class="slds-col slds-size_4-of-12">
+                <lightning-formatted-rich-text value={item.Image}></lightning-formatted-rich-text>
+                <p>{item.Name}</p>
+                <p>{item.Price}</p>
+                <p>{item.Description}</p>
+                <!--img src={item.Image} alt="Content Image" /-->
+                <lightning-button data-name ={item.Name} variant="brand" label="Add To Card" title="Save" onclick={handle} ></lightning-button>
+            </div>
+        </template>
+        
+    </div>
+    
+     <!--c-shopping-cart-items products = {products} ></c-shopping-cart-items-->
+    <p><b>Check</b></p>
+</template>

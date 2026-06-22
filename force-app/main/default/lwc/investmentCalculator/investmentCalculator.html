@@ -1,0 +1,80 @@
+<template>
+    <div class="slds-grid slds-wrap">
+        <div class="slds-col slds-size_6-of-12">
+            <p><b>Total Investment</b></p>
+        </div>
+        <div class="slds-box slds-box_small slds-col  slds-size_2-of-12 " style ="background-color:#EBF9F5; ">
+            <p>$   {totalInvestment}</p>
+        </div>
+
+        <!--div class = "slds-col slds-size_4-of-12">
+
+        </div-->
+    </div>
+    <lightning-slider label="" value={totalInvestment} min = "500" max = "1000000" onchange={change} data-id ="totalInvestment"></lightning-slider>
+
+
+    <!--div class="slds-form-element">
+        <div class="slds-form-element__control">
+            <div class="slds-slider">
+                <input type="range" id="slider-id-2" class="slds-slider__range" value={totalInvestment} min = "500" max ="1000000" onchange ={handleChange} />
+                <span class="slds-slider__value" >{totalInvestment}</span>
+            </div>
+        </div>
+    </div-->
+
+
+
+    <div class="slds-grid slds-wrap">
+        <div class="slds-col slds-size_6-of-12">
+            <p><b>Estimated Returns</b></p>
+        </div>
+        <div class="slds-box slds-box_small slds-col  slds-size_2-of-12 " style ="background-color:#EBF9F5; ">
+            <p>   {estReturns}</p>
+        </div>
+    </div>
+    <lightning-slider  value={estReturns} min = "1" max = "30" onchange={change} data-id ="estReturns"></lightning-slider>
+
+    <div class="slds-grid slds-wrap">
+        <div class="slds-col slds-size_6-of-12">
+            <p><b>Time Period</b></p>
+        </div>
+        <div class="slds-box slds-box_small slds-col  slds-size_2-of-12 " style ="background-color:#EBF9F5; ">
+            <p>   {timePeriod}</p>
+        </div>
+    </div>
+
+    <lightning-slider  value={timePeriod} min = "1" max = "40" onchange={change} data-id ="timePeriod"></lightning-slider>
+
+    <canvas id="donut" class="donut" width="400" height="400" lwc:dom="manual" style="max-width: 400px; max-height: 400px;"></canvas>
+
+    <div class="slds-grid slds-wrap">
+        <div class="slds-col slds-size_6-of-12">
+            <p><b>Invested Amount</b></p>
+        </div>
+        <div class="slds-col slds-size_6-of-12">
+            <p>{totalInvestment}</p>
+        </div>
+    </div>
+
+    <div class="slds-grid slds-wrap">
+        <div class="slds-col slds-size_6-of-12t">
+            <p><b>Estimated Returns</b></p>
+        </div>
+        <div class="slds-col slds-size_6-of-12">
+            <p>{totalReturns}</p>
+        </div>
+    </div>
+
+    <div class="slds-grid slds-wrap">
+        <div class="slds-col slds-size_6-of-12">
+            <p><b>Total Value</b></p>
+        </div>
+        <div class="slds-col slds-size_3-of-12">
+            <p>{totalValue}</p>
+        </div>
+        <div class="slds-col slds-size_3-of-12">
+            <button class="slds-button slds-button_brand "  onclick ={handleClick} style="background-color: orange;--slds-c-button-brand-color-background-active:orange;">Create Record</button>
+        </div>
+    </div>
+</template>

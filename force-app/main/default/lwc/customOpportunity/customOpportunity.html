@@ -1,0 +1,35 @@
+<template >
+
+    <div class="slds-grid  slds-wrap">
+
+            <div class="slds-col  slds-size_10-of-12">
+            <template if:true={showTabTwo} >
+            <lightning-tabset >
+                <lightning-tab label="All Opportunities" onactive={activatedTab}> 
+                    <lightning-datatable key-field="Id" data={data} columns={items} onrowaction={handleRowAction} onrowselection={selectedRow} onsave={handleSave}  draft-values={draftValues} sorted-direction={sortDirection} sorted-by={sortedBy} onsort={onHandleSort}></lightning-datatable> 
+                </lightning-tab>
+                <template for:each={pickListValues} for:item="item">
+                    <lightning-tab label={item} key={item} onactive={activatedTab}>
+                        <lightning-datatable key-field="Id" data={data} columns={items} onrowaction={handleRowAction} onrowselection={selectedRow} onsave={handleSave} draft-values={draftValues} sorted-direction={sortDirection} sorted-by={sortedBy} onsort={onHandleSort}></lightning-datatable> 
+                    </lightning-tab>
+                </template>
+            </lightning-tabset>
+        </template>
+            </div>
+            <div class="slds-col  slds-size_11-of-12">
+               <lightning-button-icon icon-name="brand" label ="Refresh"   title="Settings" onclick={getData}></lightning-button-icon> 
+            </div>
+            <div class="slds-col  slds-size_1-of-12">
+                <lightning-button variant="brand" label="Add" title="Save" onclick={handleDemoModal} ></lightning-button> 
+            </div>
+
+        </div>
+
+
+
+     
+        
+
+
+<lightning-button variant="brand" label="Save" title="Save" onclick={handle} ></lightning-button> 
+</template>

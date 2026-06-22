@@ -1,0 +1,20 @@
+<template>
+     <div class = "slds-grid slds-wrap">
+        <div class="slds-col_bump-left">
+            <lightning-button variant="brand" label="New" title="Primary action" onclick={handleClick} class="slds-m-left_x-small"></lightning-button>
+
+        </div>
+        </div>
+    <div class = "slds-grid slds-wrap">
+        <div class="slds-col slds-size_4-of-12 slds-p-horizontal_medium slds-p-vertical_medium"  key={item} for:each={data} for:item="item">
+            <lightning-card  title={item.Name}> 
+            <p><b>Email</b> {item.Email}</p>
+            <p><b>Company</b> {item.Company}</p>
+            <p><b>Annual Revenue</b> {item.AnnualRevenue}</p>
+            <p><b>Phone</b> {item.Phone}</p>
+        </lightning-card>
+        </div>
+        
+    </div>
+    <!--lightning-datatable key-field="Id" data={data} columns={coloumns} onrowaction={handleRowAction} onrowselection={selectedRow} onsave={handleSave} draft-values={draftValues} sorted-direction={sortDirection} sorted-by={sortedBy} onsort={onHandleSort}></lightning-datatable-->   
+</template>

@@ -1,0 +1,20 @@
+<template>
+     <lightning-datatable
+                key-field="id"
+                data={data}
+                columns={caseColoumns}
+                onrowselection={getSelectedId}>
+        </lightning-datatable>
+
+        <div>
+           <p>Total Records of New       : {summaryData.New}</p>
+           <p>Total Records of Closed    : {summaryData.Closed}</p>
+           <p>Total Records of Working   : {summaryData.Working}</p>
+           <p>Total Records of Escalated : {summaryData.Escalated}</p>
+           <p>Total Records              : {summaryData.Total}</p>
+        </div>
+        <template if:true ={flag}>
+            <c-second-component-practice-sheet6 caseid = {caseid} subject={subject} description={description} priority={priority} status={status} createddate={createdDate}></c-second-component-practice-sheet6>
+        </template>
+        
+</template>

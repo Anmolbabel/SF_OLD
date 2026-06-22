@@ -1,0 +1,31 @@
+<template>
+    <div class="container">
+
+            <lightning-input type="text" placeholder="Search Leads..." onchange={handleSearch} onclick ={handle}></lightning-input> 
+
+            <div class=" slds-grid slds-wrap">
+            <div key ={item} class="slds-col slds-size_4-of-12 slds-p-horizontal_medium">
+                <lightning-card  title="Sales Manual Lead" >
+                    <lightning-button variant="brand" label="+" title="Sales Manual Lead" onclick={handleDemoModal} ></lightning-button>
+                    <lightning-button variant="brand" label="->" title="Sales Manual Lead" onclick={handleClick} ></lightning-button> 
+            </lightning-card>
+            </div>
+            <div key ={item} class="slds-col slds-size_4-of-12 slds-p-horizontal_medium">
+                 <lightning-card  title="Channel Onboarding">
+                    <lightning-button variant="brand" label="+" title="Channel Onboarding" onclick={handleDemoModal} ></lightning-button> 
+                    <lightning-button variant="brand" label="->" title="Channel Onboarding" onclick={handleClick} ></lightning-button> 
+
+            </lightning-card>
+            </div>
+            <div key ={item} class="slds-col slds-size_4-of-12 slds-p-horizontal_medium">
+                <lightning-card  title="Spec Lead">
+                    <lightning-button variant="brand" label="+" title="Spec Lead" onclick={handleDemoModal} ></lightning-button> 
+                    <lightning-button variant="brand" label="->" title="Spec Lead" onclick={handleClick} ></lightning-button> 
+            </lightning-card>
+            </div>
+
+            </div>
+            </div>
+    
+       
+</template>

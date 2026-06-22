@@ -1,0 +1,4 @@
+<template>
+    <lightning-input type="text" placeholder="Search Leads..." onchange={getData} onclick ={handle}></lightning-input> 
+    <lightning-datatable key-field="Id" data={data} columns={coloumns} onrowaction={handleRowAction} hide-checkbox-column="true"  hide-table-header="true" ></lightning-datatable>   
+</template>

@@ -1,0 +1,6 @@
+<template>
+    <lightning-input type="text" data-id="firstName" onchange={handle} label="Enter Name"></lightning-input>
+    <template for:each={records} for:item="item">
+        <p key={item}>{item.Name}</p>
+    </template>
+</template>

@@ -1,0 +1,13 @@
+<template>
+    <div class="slds-box">
+        <lightning-input data-id ="accname" type="text" label="Account Name"></lightning-input>
+        <lightning-input data-id ="industry" type="text" label="Industry"></lightning-input>
+        <lightning-combobox data-id ="rating" name="Rating" label="Status"  placeholder="Select Rating" options={pickListOptions}  ></lightning-combobox>
+        <lightning-button variant="brand" label="Search" title="Primary action" onclick={handleClick} ></lightning-button>
+    </div>
+    
+    <c-custom-datatable-for-september2023 id = "1" data = {accountData} options = {pickListOptions} coloumns = {accountColoumns} ongetdata={handleData}></c-custom-datatable-for-september2023>
+
+    <c-custom-datatable-for-september2023 id = "2" data = {contactData}  coloumns = {contactColoumns} if:true={flag}  data-id = "contact" conflag = {contactflag}></c-custom-datatable-for-september2023>
+
+</template>

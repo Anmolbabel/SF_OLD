@@ -1,0 +1,154 @@
+<template>
+    <table id="table1" role="grid"  aria-multiselectable="true" class="slds-table slds-table_bordered  slds-table_resizable-cols" aria-label="Example default base table of Opportunities">
+        <thead>
+
+            <tr class="slds-line-height_reset">
+                  <th class="slds-text-align_right slds-cell_action-mode" scope="col" style="width:3.25rem" >
+                        <span id="column-group-header" class="slds-assistive-text">Choose a row</span>
+                        <div class="slds-th__action slds-th__action_form">
+                        <div class="slds-checkbox">
+                            <input type="checkbox" name="options" id="checkbox-unique-id-321" value="checkbox-unique-id-321" tabindex="0" aria-labelledby="check-select-all-label column-group-header" onclick = {handleClick}/>
+                            <label class="slds-checkbox__label" for="checkbox-unique-id-321" id="check-select-all-label">
+                            <span class="slds-checkbox_faux"></span>    
+                            <span class="slds-form-element__label slds-assistive-text">Select All</span>
+                            </label>
+                        </div>
+                        </div>
+                    </th>                
+                <th  class="slds-line-height_reset" scope="col" key={item} for:each={coloumns} for:item="item">
+                    <div class="slds-truncate" title={item.fieldName}>{item.label}</div>
+                </th>
+                <!--th class="" scope="col">
+                    <div class="slds-truncate" title="Account Name">Account Name</div>
+                </th>
+                <th class="" scope="col">
+                    <div class="slds-truncate" title="Close Date">Close Date</div>
+                </th>
+                <th class="" scope="col">
+                    <div class="slds-truncate" title="Stage">Stage</div>
+                </th>
+                <th class="" scope="col">
+                    <div class="slds-truncate" title="Confidence">Confidence</div>
+                </th>
+                <th class="" scope="col">
+                    <div class="slds-truncate" title="Amount">Amount</div>
+                </th>
+                <th class="" scope="col">
+                    <div class="slds-truncate" title="Contact">Contact</div>
+                </th-->
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="slds-hint-parent"  key={item} for:each={data} for:item="item">
+                      <td class="slds-text-align_right slds-cell_action-mode" role="gridcell" style="width:1.0rem">
+                            <div class="slds-checkbox">
+                            <input type="checkbox" name="options" id={item.Name} value="checkbox-01" tabindex="0" aria-labelledby="check-button-label-01 column-group-header" onclick = {handleClick} />
+                            <label class="slds-checkbox__label" for={item.Name} id={item.Name}>
+                                <span class="slds-checkbox_faux"></span>
+                                <span class="slds-form-element__label slds-assistive-text">{item.Id}</span>
+                            </label>
+                            </div>
+                        </td>
+
+
+                <!--th data-label="Opportunity Name" scope="row">
+                    <div class="slds-truncate" title="Cloudhub">
+                        <a href="#" tabindex="-1">Cloudhub</a>
+                    </div>
+                </th-->
+                <td data-label="Name" >
+                    <div class="slds-truncate" title={item.Name}>
+                        <a href={item.hrefLink} tabindex="-1">{item.Name}</a>
+                    </div>
+                    
+                </td>
+                <td data-label="Name" class="tdback slds-cell-edit" role="gridcell">
+                    <div class="slds-truncate " title={item.Industry}  >
+                        <span>{item.Industry}</span>
+                        <lightning-icon icon-name="utility:edit" class="hover" title="Warning"  size="x-small"></lightning-icon>
+                    </div>  
+                </td>
+                <td data-label="Name" >
+                    <div class="slds-truncate" title={item.Website}>
+                        <a href={item.Website} tabindex="-1">{item.Website}</a>
+                    </div>
+                </td>
+                <td data-label="Name" >
+                    <div class="slds-truncate" title={item.Phone}>{item.Phone}</div>
+                </td>
+                <td data-label="Name" >
+                    <div  data-id={item.Rating} class="slds-truncate" title={item.Rating} style="color:red">{item.Rating}</div>
+                </td>
+                <!--td data-label="Industry">
+                    <div class="slds-truncate" title="4/14/2015">Okk</div>
+                </td>
+                <td data-label="Rating">
+                    <div class="slds-truncate" title="Prospecting">2</div>
+                </td>
+                <td data-label="Confidence">
+                    <div class="slds-truncate" title="20%">20%</div>
+                </td>
+                <td data-label="Amount">
+                    <div class="slds-truncate" title="$25k">$25k</div>
+                </td>
+                <td data-label="Contact">
+                    <div class="slds-truncate" title="jrogers@cloudhub.com">
+                        <a href="#" tabindex="-1">jrogers@cloudhub.com</a>
+                    </div>
+                </td>
+            </tr>
+            <tr class="slds-hint-parent">
+                <th data-label="Opportunity Name" scope="row">
+                    <div class="slds-truncate" title="Cloudhub + Anypoint Connectors">
+                        <a href="#" tabindex="-1">Cloudhub + Anypoint Connectors</a>
+                    </div>
+                </th>
+                <td data-label="Account Name">
+                    <div class="slds-truncate" title="Cloudhub">Cloudhub</div>
+                </td>
+                <td data-label="Industry">
+                    <div class="slds-truncate" title="4/14/2015">4/14/2015</div>
+                </td>
+                <td data-label="Rating">
+                    <div class="slds-truncate" title="Prospecting">Prospecting</div>
+                </td>
+                <td data-label="Confidence">
+                    <div class="slds-truncate" title="20%">20%</div>
+                </td>
+                <td data-label="Amount">
+                    <div class="slds-truncate" title="$25k">$25k</div>
+                </td>
+                <td data-label="Contact">
+                    <div class="slds-truncate" title="jrogers@cloudhub.com">
+                        <a href="#" tabindex="-1">jrogers@cloudhub.com</a>
+                    </div>
+                </td-->
+            </tr>
+        </tbody>
+    </table> 
+    
+
+    <table class="table">
+        <tr class="tableRow">
+            <th ><input class="checkbox" type="checkbox"></th>
+            <th>Account Name</th>
+            <th>Industry</th>
+            <th>Website</th>
+            <th>Phone</th>
+            <th>Rating</th>
+        </tr>
+
+        <tr class="tableRow">
+            <td><input type="checkbox" ></td>
+            <td>
+                <input type="text" class="pin" name="Anmol" value="Anmol" disabled >
+                <lightning-icon icon-name="utility:edit" class="hover" title="Warning"  size="x-small" onclick={handle}></lightning-icon>
+            </td>
+            <td>Okk</td>
+            <td></td>
+            <td></td>
+            <td>3</td>
+            
+        </tr>
+    </table>
+</template>

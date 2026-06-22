@@ -1,0 +1,27 @@
+<template>
+    <lightning-button onclick={handleClick} label="Test"></lightning-button>
+   <div class="slds-grid slds-wrap">
+        <div class="slds-col">
+            <lightning-combobox name="Document Type" label="Document Type" value={value} placeholder="Select Filter" options={pickListOptions} onchange={handleChange} ></lightning-combobox>
+        </div>
+        <div class="slds-col">
+            <lightning-combobox name="progress" label="Valid" value={validValue} placeholder="Select Filter" options={validOptions} onchange={handleValidChange} ></lightning-combobox>
+        </div>
+
+   </div> 
+   <lightning-accordion class="example-accordion" active-section-name="2026" onsectiontoggle={handleSectionToggle} >
+        <lightning-accordion-section name={item} label={item} for:each={year} for:item="item" key = {item}> 
+            <p>{item}</p>
+            <lightning-datatable key-field="id" data={dataToShow} columns={coloumn} sorted-by={sortBy}  sorted-direction={sortDirection} onsort={doSorting}> </lightning-datatable>
+        </lightning-accordion-section>
+   
+   <!--lightning-accordion-section name="B" label="Accordion Title B">
+            <p>This is the content area for section B.</p>
+            <p>.</p>
+            <p>.</p>
+            <p>.</p>
+            <p>The section height expands to fit your content.</p>
+        </lightning-accordion-section-->
+        </lightning-accordion>
+   <!--lightning-datatable key-field="id" data={data} columns={coloumn}  sorted-by={sortBy}  sorted-direction={sortDirection} onsort={doSorting}> </lightning-datatable-->
+</template>

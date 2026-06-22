@@ -1,0 +1,53 @@
+<template>
+    <p>Promo Code</p>
+    <div class = "slds-grid ">
+        <div class = "slds-col slds-size_8-of-12">
+            <lightning-input data-id="input-text" type="text" label="Enter some text"></lightning-input>
+        </div>
+        <div class = "slds-col slds-size_4-of-12 slds-p-top_large slds-grid_align-center">
+            <lightning-button variant="success" label="Apply" title="Successful action" onclick={handleApply} class="slds-m-left_x-small"></lightning-button>
+        </div>
+    </div>
+
+    <div class = "slds-grid" if:true ={flag}>
+        <p>{toDisplayString}</p>
+        <div class = "slds-grid slds-grid_align-end">
+            <lightning-button variant="success" label="" icon-name="utility:delete" title="Successful action" onclick={handleClick} class="slds-m-left_x-small"></lightning-button>
+        </div>
+    </div>
+    <div class = "slds-grid">
+        <div class = "slds-col">
+            <p>SubTotal</p>
+        </div>
+        
+        <div class = "slds-col slds-col_bump-right">
+            <p>{totalPrice}</p>
+        </div>
+    </div>
+
+    <div class = "slds-grid">
+        <div class = "slds-col">
+            <p>Discount</p>
+        </div>
+        
+        <div class = "slds-col slds-col_bump-right">
+            <p>{totalDiscount}</p>
+        </div>
+    </div>
+
+    <div class = "slds-grid">
+        <div class = "slds-col">
+            <p>Est. Total</p>
+        </div>
+        
+        <div class = "slds-col slds-col_bump-right">
+            <p>{totalPriceAfterDiscount}</p>
+        </div>
+    </div>
+
+    <br></br>
+    <div class = "slds-grid slds-grid_align-center">
+        <lightning-button variant="success" label="CheckOut" title="Successful action" onclick={handleClick} class="slds-m-left_x-small"></lightning-button>
+    </div>
+       
+</template>

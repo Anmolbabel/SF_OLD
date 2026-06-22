@@ -1,0 +1,10 @@
+<template>
+    <lightning-formatted-rich-text value="Yoooo"></lightning-formatted-rich-text>
+    <!--lightning-datatable key-field="id" data={data} columns={columns}></lightning-datatable>
+
+    <lightning-datatable key-field="id" data={data} show-row-number-column row-number-offset={rowOffset} columns={columns}></lightning-datatable-->
+    <lightning-button variant="brand" label="Delete" title="Save" onclick={deleteRecords} ></lightning-button> 
+
+    <lightning-datatable key-field="Id" data={data} columns={columns2} onrowaction={handleRowAction} onrowselection={selectedRow} onsave={handleSave} draft-values={draftValues}></lightning-datatable>
+
+</template>

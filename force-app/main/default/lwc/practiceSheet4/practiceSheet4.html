@@ -1,0 +1,40 @@
+<template>
+    <lightning-combobox
+            name="progress"
+            data-name= "Categories"
+            label="Categories" 
+            placeholder="All"
+            options={categoryOption}
+            onchange={handleChange} ></lightning-combobox>
+    <lightning-combobox
+            name="progress"
+            data-name= "Price"
+            label="Sort By Price"
+            placeholder="All"
+            options={priceOption}
+            onchange={handleChange} ></lightning-combobox>
+    <lightning-combobox
+            name="progress"
+            data-name= "Rating"
+            label="Sort By Rating"
+            placeholder="All"
+            options={ratingOption}
+            onchange={handleChange} ></lightning-combobox>
+
+        <div class="slds-grid  slds-wrap">
+                <template for:each={displayingProducts} for:item="item">
+                        <div key={item} class="slds-col  slds-size_4-of-12">
+                                <div class="slds-p-around_small">
+                                        <img src={item.image} alt="Content Image" />
+                                </div>
+                                
+                                <p>{item.description}</p>
+                                <p><b>Price</b> : ${item.price}</p>
+                                <p><b>Stock</b> : {item.stockStatus}</p>
+                                <p><b>Rating</b> : {item.rating}</p>
+                                <lightning-button data-name ={item.name} variant="brand" label="View Details" title="Save" onclick={handle} ></lightning-button> 
+                        </div>
+                </template>
+        </div>
+        
+</template>

@@ -1,0 +1,16 @@
+<template>
+    <div class="slds-grid">
+        <div class="slds-col slds-size_11-of-12">
+            <lightning-input type="text" label="Enter some text" onchange ={getRecords}></lightning-input>
+        </div>
+        <div class="slds-col slds-size_1-of-12">
+            <lightning-button variant="brand" label="Search" title="Save" onclick={handle} ></lightning-button>
+        </div>
+    </div>
+    <lightning-datatable
+                key-field="id"
+                data={data}
+                columns={coloumns}
+                onrowselection={getSelectedId}>
+        </lightning-datatable>    
+</template>

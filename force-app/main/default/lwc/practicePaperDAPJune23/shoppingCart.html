@@ -1,0 +1,62 @@
+<template>
+    <!--lightning-modal-header label={header} disable-close={disableClose}></lightning-modal-header>
+    <lightning-modal-body>
+        <p>{body}</p>
+        <ul>
+            <template for:each={options} for:item="option">
+                <li key={option.id}>
+                    <lightning-button onclick={handleOptionClick} data-id={option.id} label={option.label}>
+                    </lightning-button>
+                </li>
+            </template>
+        </ul>
+
+        <div class="slds-grid slds-wrap">
+            <div class="slds-col slds-size_6-of-12">
+                <c-shopping-cart-items products = {products} onupdateproduct = {updateProduct}></c-shopping-cart-items>
+                <c-custom-datatable-for-cart key-field="id" data={data} columns={columns}></c-custom-datatable-for-cart>
+            </div>
+            <div class="slds-col slds-size_6-of-12">
+                <p> Yooo2</p>
+            </div>
+        </div>
+
+
+    </lightning-modal-body-->
+
+    <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01" class="slds-modal slds-fade-in-open">
+    <div class="slds-modal__container">
+        <button class="slds-button slds-button_icon slds-modal__close slds-button_neutral"  onclick = {closeModal}>
+            <svg class="slds-button__icon slds-button__icon_large" aria-hidden="true">
+                <use xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#close"></use>
+            </svg>
+            <span class="slds-assistive-text">Close</span>
+        </button>
+        <div class="slds-modal__header">
+            <h1 id="modal-heading-01" class="slds-modal__title slds-hyphenate" tabindex="-1">{label}</h1>
+        </div>
+        <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+            <div class="slds-grid slds-wrap">
+                <div class="slds-col slds-size_6-of-12 slds-p-right_x-small">
+                    <div class = "slds-box">
+                        <c-shopping-cart-items products = {productsData} onupdateproduct = {updateProduct}></c-shopping-cart-items>
+                    </div>
+                    
+                </div>
+                <div class="slds-col slds-size_6-of-12 slds-p-left_x-small">
+                    <div class= "slds-box ">
+                        <c-shopping-cart-checkout products = {productsData} ongetproduct = {getProduct} total-price ={totalPrice}></c-shopping-cart-checkout>
+                    </div>
+                    
+                    <p> Yooo2</p>
+                </div>
+            </div>
+        </div>
+        <!--div class="slds-modal__footer">
+            <button class="slds-button slds-button_neutral" aria-label="Cancel and close" onclick = {closeModal}>Cancel</button>
+            <button class="slds-button slds-button_brand">Save</button>
+        </div-->
+    </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+</template>

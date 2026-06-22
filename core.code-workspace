@@ -1,0 +1,19 @@
+{
+  "folders": [
+    {
+      "path": "d:/WebDevelopment/LWC SF/salesforceLWC"
+    }
+  ],
+  "settings": {
+    "eslint.workingDirectories": [
+      "d:/WebDevelopment/LWC SF/salesforceLWC"
+    ],
+    "eslint.validate": [
+      "javascript",
+      "typescript"
+    ],
+    "eslint.options": {
+      "overrideConfigFile": "d:\\WebDevelopment\\LWC SF\\salesforceLWC\\.eslintrc.json"
+    }
+  }
+}

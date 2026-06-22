@@ -1,0 +1,59 @@
+.hover {
+    --slds-c-icon-color-foreground-default: rgb(8, 105, 184);
+    position: absolute;
+    right: 10px;
+    visibility: hidden;
+}
+
+.tdback{
+    position: relative;
+    background-color: aqua;
+}
+
+.tdback:hover .hover{
+    
+    transition: 0.2s ease;
+    visibility: visible;
+}
+.tdback:hover{
+    background-color: antiquewhite;
+}
+
+.table {
+    
+    border: 1px ;
+    border: 1px solid #000;
+}
+
+.tableRow{
+    height: 35px;
+    border: 1px ;
+    border: 1px solid #000;
+    border-style: solid none solid none;
+}
+
+.checkbox{
+    height: 15px;
+    width: 15px;
+}
+
+td{
+    position: relative;
+}
+
+td:hover {
+    background-color: beige;
+}
+
+td:hover .hover{
+    visibility: visible;
+}
+
+tr:hover{
+    background-color: rgba(0, 255, 255, 0.245);
+}
+
+.pin{
+    border: none;
+    background-color: transparent;
+}
